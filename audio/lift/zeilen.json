@@ -1,0 +1,290 @@
+[
+ {
+  "id": "lifte",
+  "vor": 0.2,
+  "nach": 0.1,
+  "zeilen": [
+   {
+    "id": "n1",
+    "take": "erz_2",
+    "von": 0,
+    "bis": 5.5,
+    "text": "Emil hat heute nur eine Aufgabe: den richtigen Lift nehmen.",
+    "zeiten": [
+     0,
+     0.7,
+     1.1,
+     1.38,
+     1.78,
+     2.12,
+     3.42,
+     3.66,
+     4.22,
+     4.6
+    ],
+    "nach": 0.12
+   }
+  ]
+ },
+ {
+  "id": "wahl",
+  "vor": 0.1,
+  "nach": 1.55,
+  "zeilen": [
+   {
+    "id": "v1",
+    "take": "vruf_2",
+    "von": 0,
+    "bis": 3.75,
+    "text": "Emil! Zum Babyhügel geht es links!",
+    "zeiten": [
+     0,
+     1.74,
+     1.98,
+     2.64,
+     2.84,
+     3.06
+    ],
+    "nach": 0.1
+   },
+   {
+    "id": "e1",
+    "take": "egut_2",
+    "von": 0,
+    "bis": 2.6,
+    "text": "Links! Alles klar!",
+    "zeiten": [
+     0,
+     1.52,
+     1.74
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "sessel",
+  "vor": 0.55,
+  "nach": 0.75,
+  "zeilen": [
+   {
+    "id": "e2",
+    "take": "egut_2",
+    "von": 2.75,
+    "bis": 5.65,
+    "text": "Ganz schön hoch, dieser Babyhügel.",
+    "zeiten": [
+     3,
+     3.24,
+     3.58,
+     4.18,
+     4.38
+    ],
+    "nach": 0.12
+   }
+  ]
+ },
+ {
+  "id": "gipfel",
+  "vor": 0.35,
+  "nach": 1.5,
+  "zeilen": [
+   {
+    "id": "e3",
+    "take": "egut_2",
+    "von": 5.75,
+    "bis": 9.6,
+    "text": "Vroni? Wo sind denn hier die Babys?",
+    "zeiten": [
+     5.98,
+     7.16,
+     7.44,
+     7.66,
+     7.84,
+     8.08,
+     8.26
+    ],
+    "nach": 0.12
+   }
+  ]
+ },
+ {
+  "id": "ruf",
+  "vor": 0.1,
+  "nach": 0.35,
+  "zeilen": [
+   {
+    "id": "v2",
+    "take": "vruf_2",
+    "von": 3.8,
+    "bis": 7.6,
+    "text": "Emil! Das ist der falsche Berg!",
+    "zeiten": [
+     3.98,
+     5.3,
+     5.56,
+     5.76,
+     5.96,
+     6.48
+    ],
+    "nach": 0.12
+   }
+  ]
+ },
+ {
+  "id": "sturz",
+  "vor": 0.5,
+  "nach": 1.0,
+  "zeilen": [
+   {
+    "id": "v3",
+    "take": "vpan_2",
+    "von": 0,
+    "bis": 3,
+    "text": "Pizza, Emil! Du musst Pizza machen!",
+    "zeiten": [
+     0,
+     0.66,
+     1.26,
+     1.4,
+     1.6,
+     2.06
+    ],
+    "nach": 0.1,
+    "laut": 0.85
+   },
+   {
+    "id": "e4",
+    "take": "epan_2",
+    "von": 0,
+    "bis": 4.4,
+    "text": "Ich mache doch Pizza! Es wird immer schneller!",
+    "zeiten": [
+     0.0,
+     0.4,
+     0.86,
+     1.06,
+     2.58,
+     2.98,
+     3.14,
+     3.38
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "kugel",
+  "vor": 0.2,
+  "nach": 0.35,
+  "zeilen": [
+   {
+    "id": "e5",
+    "take": "epan_2",
+    "von": 5,
+    "bis": 9.3,
+    "text": "Hilfe! Mir ist so schlecht!",
+    "zeiten": [
+     5.22,
+     7.64,
+     7.94,
+     8.12,
+     8.28
+    ],
+    "nach": 0.15
+   },
+   {
+    "id": "n2",
+    "take": "erz_2",
+    "von": 5.8,
+    "bis": 10.3,
+    "text": "Immerhin ist er jetzt sehr schnell wieder unten.",
+    "zeiten": [
+     5.94,
+     6.64,
+     7.24,
+     7.4,
+     7.68,
+     8.26,
+     8.9,
+     9.3
+    ],
+    "nach": 0.12
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "vor": 2.3,
+  "nach": 1.3,
+  "zeilen": [
+   {
+    "id": "v4",
+    "take": "vend_2",
+    "von": 0,
+    "bis": 3.7,
+    "text": "Emil! Links, hab ich gesagt! Links!",
+    "zeiten": [
+     0,
+     1.4,
+     1.72,
+     1.9,
+     2.06,
+     2.96
+    ],
+    "nach": 0.25
+   },
+   {
+    "id": "e6",
+    "take": "eend_2",
+    "von": 0,
+    "bis": 3.4,
+    "text": "Von mir aus links oder von dir aus?",
+    "zeiten": [
+     0,
+     0.4,
+     0.64,
+     1.08,
+     2.02,
+     2.26,
+     2.48,
+     2.62
+    ],
+    "nach": 0.3
+   },
+   {
+    "id": "v5",
+    "take": "vend_2",
+    "von": 3.85,
+    "bis": 6.5,
+    "text": "Morgen üben wir erst mal links und rechts.",
+    "zeiten": [
+     4,
+     4.28,
+     4.64,
+     4.76,
+     4.98,
+     5.16,
+     5.36,
+     5.54
+    ],
+    "nach": 0.3
+   },
+   {
+    "id": "e7",
+    "take": "eend_2",
+    "von": 3.7,
+    "bis": 8.2,
+    "text": "Kann mich bitte jemand ausgraben?",
+    "zeiten": [
+     3.92,
+     4.44,
+     5.92,
+     6.34,
+     6.66
+    ],
+    "nach": 0
+   }
+  ]
+ }
+]

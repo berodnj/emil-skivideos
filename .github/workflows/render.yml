@@ -1,0 +1,74 @@
+name: Render
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: render-${{ github.ref }}
+jobs:
+  teil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    defaults:
+      run:
+        working-directory: scenes
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: scenes/package-lock.json
+      - run: npm ci
+      - name: Teil rendern
+        env:
+          N: ${{ matrix.n }}
+          TEILE: ${{ strategy.job-total }}
+        run: |
+          mkdir -p out
+          F=$(node -p 'const t=require("./timing-lift.json"),g=t.scenes.reduce((a,s)=>a+Math.round(s.seconds*t.fps),0),n=+process.env.N,k=+process.env.TEILE;Math.floor(g*n/k)+"-"+(Math.floor(g*(n+1)/k)-1)')
+          echo "Bilder $F"
+          npx remotion render src/index.ts LiftShort "out/teil-$N.mp4" --frames="$F" --muted --gl=swangle --codec=h264 --pixel-format=yuv420p
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: teil-${{ matrix.n }}
+          path: scenes/out/teil-*.mp4
+          retention-days: 3
+          if-no-files-found: error
+  zusammen:
+    needs: teil
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Teile holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'teil-*' --dir teile
+      - name: Schnitt und Pruefung
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; }
+          mkdir -p out
+          for n in $(seq 0 19); do echo "file 'teile/teil-$n/teil-$n.mp4'"; done > liste.txt
+          ffmpeg -y -hide_banner -f concat -safe 0 -i liste.txt -i audio/lift/voiceover.wav -map 0:v:0 -map 1:a:0 -c:v copy \
+            -af "loudnorm=I=-14:TP=-1.5:LRA=11,apad" -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart out/lift-short-full.mp4
+          SOLL=$(node -p 'const t=require("./scenes/timing-lift.json");t.scenes.reduce((a,s)=>a+Math.round(s.seconds*t.fps),0)')
+          IST=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 out/lift-short-full.mp4 | tr -d ,)
+          echo "Bilder soll $SOLL, ist $IST"; test "$SOLL" = "$IST"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: video-lift-full
+          path: out/*.mp4
+          retention-days: 14
+          if-no-files-found: error

@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "testStartScene": "lift",
+  "testSeconds": 3,
+  "scenes": [
+    {
+      "id": "lift",
+      "seconds": 58.3,
+      "captions": []
+    }
+  ]
+}
