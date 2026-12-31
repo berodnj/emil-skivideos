@@ -34,7 +34,7 @@ jobs:
           mkdir -p out
           F=$(node -p 'const t=require("./timing-lift.json"),g=t.scenes.reduce((a,s)=>a+Math.round(s.seconds*t.fps),0),n=+process.env.N,k=+process.env.TEILE;Math.floor(g*n/k)+"-"+(Math.floor(g*(n+1)/k)-1)')
           echo "Bilder $F"
-          npx remotion render src/index.ts LiftShort "out/teil-$N.mp4" --frames="$F" --muted --gl=swangle --codec=h264 --pixel-format=yuv420p
+          npx remotion render src/index.ts LiftShort "out/teil-$N.mp4" --frames="$F" --muted --gl=swangle --codec=h264 --pixel-format=yuv420p --timeout=180000
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: teil-${{ matrix.n }}
