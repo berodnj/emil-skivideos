@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "testStartScene": "rennen",
+  "testSeconds": 3,
+  "scenes": [
+    {
+      "id": "rennen",
+      "seconds": 56.9,
+      "captions": []
+    }
+  ]
+}
