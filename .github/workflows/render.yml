@@ -4,8 +4,8 @@ on:
     inputs:
       folge:
         type: choice
-        options: [rennen, lift]
-        default: rennen
+        options: [schlacht, rennen, lift]
+        default: schlacht
 permissions:
   contents: read
 env:

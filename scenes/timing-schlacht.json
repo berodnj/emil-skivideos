@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "testStartScene": "schlacht",
+  "testSeconds": 3,
+  "scenes": [
+    {
+      "id": "schlacht",
+      "seconds": 61.1333,
+      "captions": []
+    }
+  ]
+}

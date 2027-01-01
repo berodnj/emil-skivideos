@@ -47,7 +47,7 @@ const vernetze = (N: Netz, f: F, lo: V3, hi: V3, h: number, farbe: Farbe, mat: n
 const quad = (N: Netz, a: number, b: number, c: number, d: number, um: boolean) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (um) N.idx.push(a, d, c, a, c, b); else N.idx.push(a, b, c, a, c, d); };
 
 export type Mimik = {mund?: number; breit?: number; froh?: number; angst?: number; wut?: number; blick?: [number, number]; lid?: number};
-export type Pose = {pizza: number; hocke: number; neig: number; dreh?: number; vor?: number; handL?: V3; handR?: V3; kopf?: V3; sitzt?: number; stock?: number; sessel?: number; schwung?: number; kugel?: number};
+export type Pose = {pizza: number; hocke: number; neig: number; dreh?: number; vor?: number; handL?: V3; handR?: V3; kopf?: V3; sitzt?: number; stock?: number; sessel?: number; schwung?: number; kugel?: number; schritt?: [V3, V3]; hub?: number};
 export type Typ = 'emil' | 'vroni';
 const L: Record<Typ, {jacke: V3; jacke2: V3; hose: V3; haut: V3; haar: V3; helm: V3; iris: V3; schuh: V3; ski: V3; hs: V3; dick: number; gross: number}> = {
   emil: {jacke: [0.02, 0.27, 0.27], jacke2: [0.85, 0.42, 0.03], hose: [0.035, 0.045, 0.09], haut: [0.78, 0.45, 0.31], haar: [0.23, 0.09, 0.03], helm: [0.86, 0.44, 0.02], iris: [0.1, 0.32, 0.2], schuh: [0.75, 0.75, 0.72], ski: [0.8, 0.13, 0.04], hs: [0.03, 0.03, 0.04], dick: 0.94, gross: 1},
@@ -61,11 +61,11 @@ const drehY = (p: V3, a: number): V3 => [p[0] * Math.cos(a) + p[2] * Math.sin(a)
 // Schneekugel: Mitte KM(R) ueber dem Figurenursprung, Kopf oben, Haende seitlich, Fuesse unten schraeg heraus
 const FR = nrm([0.46, -0.6, 0.66]);
 export const kugelMitte = (R: number): V3 => [0, R, 0];
-export const fuss = (s: number, p: Pose): {pos: V3; yaw: number} => p.kugel ? {pos: [s * FR[0] * (p.kugel + 0.28), p.kugel + FR[1] * (p.kugel + 0.28), FR[2] * (p.kugel + 0.28)], yaw: s * 0.3} : p.sessel ? {pos: [s * 0.13, 0.0, 0.38 + 0.1 * Math.sin((p.schwung ?? 0) + s)], yaw: s * 0.06} : p.sitzt ? {pos: [s * 0.24, 0.12, 0.62], yaw: s * 0.35} : {pos: [s * mix(0.125, 0.33, p.pizza), 0.05, mix(0, 0.02, p.pizza)], yaw: -s * mix(0, 0.35, p.pizza)};
+export const fuss = (s: number, p: Pose): {pos: V3; yaw: number} => p.kugel ? {pos: [s * FR[0] * (p.kugel + 0.28), p.kugel + FR[1] * (p.kugel + 0.28), FR[2] * (p.kugel + 0.28)], yaw: s * 0.3} : p.schritt ? {pos: p.schritt[s < 0 ? 0 : 1], yaw: s * 0.18} : p.sessel ? {pos: [s * 0.13, 0.0, 0.38 + 0.1 * Math.sin((p.schwung ?? 0) + s)], yaw: s * 0.06} : p.sitzt ? {pos: [s * 0.24, 0.12, 0.62], yaw: s * 0.35} : {pos: [s * mix(0.125, 0.33, p.pizza), 0.05, mix(0, 0.02, p.pizza)], yaw: -s * mix(0, 0.35, p.pizza)};
 
 const baue = (typ: Typ, p: Pose, m: Mimik, t: number) => {
   const l = L[typ], w = l.dick, N = leer(), alle: F[] = [], sitz = p.sitzt ?? 0;
-  const kr = p.kugel ?? 0, KM = kugelMitte(kr), huefte: V3 = kr ? [0, kr * 2 - 0.56, -0.02] : p.sessel ? [0, 0.72, -0.06] : sitz ? [0, 0.24, -0.05] : [Math.sin(p.neig) * 0.3, mix(0.83, 0.55, p.hocke), -0.02 - p.hocke * 0.17], beug = kr ? 0 : p.sessel ? -0.08 : sitz ? -0.05 : (p.vor ?? 0) + 0.12 + p.hocke * 0.6;
+  const kr = p.kugel ?? 0, KM = kugelMitte(kr), huefte: V3 = kr ? [0, kr * 2 - 0.56, -0.02] : p.sessel ? [0, 0.72, -0.06] : sitz ? [0, 0.24, -0.05] : [Math.sin(p.neig) * 0.3, mix(0.83, 0.55, p.hocke) + (p.hub ?? 0), -0.02 - p.hocke * 0.17], beug = kr ? 0 : p.sessel ? -0.08 : sitz ? -0.05 : (p.vor ?? 0) + 0.12 + p.hocke * 0.6;
   const B = (x: number, y: number, z: number): V3 => { const c = Math.cos(beug), s = Math.sin(beug), q = drehY([x, y, z], p.dreh ?? 0), r = -p.neig * 0.55, X = q[0] * Math.cos(r) - q[1] * Math.sin(r), Y = q[0] * Math.sin(r) + q[1] * Math.cos(r); return add(huefte, [X, Y * c - q[2] * s, Y * s + q[2] * c]); };
   // Beine
   const hosen: F[] = [], schuhe: F[] = [];
@@ -95,8 +95,11 @@ const baue = (typ: Typ, p: Pose, m: Mimik, t: number) => {
   const jf: Farbe =  (x, y, z) => { const n = nrm(sub([x, y, z], brust)); let v = inv(x, y, z), dm = rumpfF(x, y, z) - 0.004; for (const a of arme) { const o = a.f(x, y, z), u = a.g(x, y, z); if (Math.min(o, u) < dm) { dm = Math.min(o, u); v = u < o ? 0.17 : 0.5 - 0.33 * clamp(((x - a.a[0]) * a.d[0] + (y - a.a[1]) * a.d[1] + (z - a.a[2]) * a.d[2]) / (a.d[0] ** 2 + a.d[1] ** 2 + a.d[2] ** 2)); } } return [v, n[2] > 0.2 ? n[0] : n[0] + (n[0] < 0 ? -1 : 1), typ === 'emil' ? 0 : 1]; };
   if (kr) { for (const c of [add(hals, [0, -0.02, 0]), ...hand]) vernetze(N, falten, sub(c, [0.27, 0.27, 0.27]), add(c, [0.27, 0.27, 0.27]), 0.0185, jf, 5); vernetze(N, kugV, sub(KM, [kr + 0.2, kr + 0.2, kr + 0.2]), add(KM, [kr + 0.2, kr + 0.2, kr + 0.2]), 0.036, () => [0.86, 0.9, 0.97], 6); }
   else vernetze(N, falten, lo, hi, 0.0185, jf, 5);
-  if (!kr) vernetze(N, hoseN, [huefte[0] - 0.62, sitz ? 0 : 0.22, Math.min(huefte[2], 0) - 0.34], [huefte[0] + 0.62, sitz ? 1 : huefte[1] + 0.2, p.sessel ? 0.75 : sitz ? 0.95 : 0.55], 0.0195, () => l.hose, 0);
+  const sr = p.schritt, rand = (i: number, o: number) => o < 0 ? Math.min(sr![0][i], sr![1][i]) : Math.max(sr![0][i], sr![1][i]);
+  if (sr) vernetze(N, hoseN, [Math.min(huefte[0], rand(0, -1)) - 0.34, Math.min(huefte[1], rand(1, -1) + 0.2) - 0.1, Math.min(huefte[2], rand(2, -1)) - 0.5], [Math.max(huefte[0], rand(0, 1)) + 0.34, Math.max(huefte[1], rand(1, 1) + 0.35) + 0.3, Math.max(huefte[2], rand(2, 1)) + 0.5], 0.0195, () => l.hose, 0);
+  else if (!kr) vernetze(N, hoseN, [huefte[0] - 0.62, sitz ? 0 : 0.22, Math.min(huefte[2], 0) - 0.34], [huefte[0] + 0.62, sitz ? 1 : huefte[1] + 0.2, p.sessel ? 0.75 : sitz ? 0.95 : 0.55], 0.0195, () => l.hose, 0);
   if (kr) for (const s of [-1, 1]) { const f = fuss(s, p).pos, a = nrm(sub(f, KM)); vernetze(N, schF, sub(f, [0.36, 0.36, 0.36]), add(f, [0.36, 0.36, 0.36]), 0.0145, (x, y, z) => ((x - f[0]) * a[0] + (y - f[1]) * a[1] + (z - f[2]) * a[2] > -0.075 ? [0.03, 0.03, 0.035] : [0.8, 0.13, 0.04]), 2); }
+  else if (sr) for (const q of sr) vernetze(N, schF, [q[0] - 0.2, q[1] - 0.07, q[2] - 0.26], [q[0] + 0.2, q[1] + 0.47, q[2] + 0.3], 0.0145, (_, y) => (y < q[1] + 0.04 ? [0.03, 0.03, 0.035] : l.schuh), 2);
   else vernetze(N, schF, [-0.62, -0.02, sitz ? 0.35 : p.sessel ? 0.1 : -0.26], [0.62, 0.52, sitz ? 1.0 : p.sessel ? 0.8 : 0.38], 0.0145, (_, y) => (y < 0.09 ? [0.03, 0.03, 0.035] : l.schuh), 2);
   for (const i of [0, 1]) vernetze(N, haF, sub(hand[i], [0.17, 0.17, 0.17]), add(hand[i], [0.17, 0.17, 0.17]), 0.0095, () => l.hs, 0);
 
@@ -146,7 +149,7 @@ const baue = (typ: Typ, p: Pose, m: Mimik, t: number) => {
   for (const q of [H.col, H.mat] as const) (q === H.col ? N.col : N.mat).push(...[]); for (const q of H.col) N.col.push(q); for (const q of H.mat) N.mat.push(q); for (const q of H.idx) N.idx.push(q + o);
   const Mi = M.clone().invert().elements, kopfGrob = verbund([ell([0, 0.05, -0.01], [0.19, 0.18, 0.2]), ell([0, -0.07, 0.04], [0.11, 0.1, 0.1])], 0.04), kopfW: F = (x, y, z) => kopfGrob(Mi[0] * x + Mi[4] * y + Mi[8] * z + Mi[12], Mi[1] * x + Mi[5] * y + Mi[9] * z + Mi[13], Mi[2] * x + Mi[6] * y + Mi[10] * z + Mi[14]);
   const skis = [-1, 1].map((s) => { const f = fuss(s, p); return kaps(add(f.pos, drehY([0, -0.03, -0.75], f.yaw)), add(f.pos, drehY([0, -0.03, 0.95], f.yaw)), 0.045, 0.045); });
-  const koerper = (x: number, y: number, z: number) => kr ? Math.min(kugF(x, y, z) + 0.02, jackF(x, y, z), schF(x, y, z), haF(x, y, z)) : Math.min(jackF(x, y, z), hoseF(x, y, z), schF(x, y, z), haF(x, y, z)), ganz: F = (x, y, z) => Math.min(koerper(x, y, z), kopfW(x, y, z), sitz || kr ? 9 : Math.min(skis[0](x, y, z), skis[1](x, y, z)));
+  const koerper = (x: number, y: number, z: number) => kr ? Math.min(kugF(x, y, z) + 0.02, jackF(x, y, z), schF(x, y, z), haF(x, y, z)) : Math.min(jackF(x, y, z), hoseF(x, y, z), schF(x, y, z), haF(x, y, z)), ganz: F = (x, y, z) => Math.min(koerper(x, y, z), kopfW(x, y, z), sitz || kr || sr ? 9 : Math.min(skis[0](x, y, z), skis[1](x, y, z)));
   return {N, M, ganz, koerper, kopfW, kopfVon: o, hand, unter};
 };
 
@@ -198,7 +201,7 @@ const augeMat = (l: Licht, iris: V3) => new THREE.ShaderMaterial({
 const konst = (g: THREE.BufferGeometry, c: V3, m: number) => { const q = g.clone(), n = q.attributes.position.count, a = new Float32Array(n * 3), b = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a.set(c, i * 3); b.set([m, 1, 1], i * 3); } q.setAttribute('fa', new THREE.BufferAttribute(a, 3)); q.setAttribute('wert', new THREE.BufferAttribute(b, 3)); return q; };
 const schattenMat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, vertexShader: 'attribute float al;varying float a;void main(){a=al;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: 'varying float a;void main(){gl_FragColor=vec4(.055,.1,.24,a);}'});
 
-export const Figur: React.FC<{typ: Typ; l: Licht; t: number; p: V3; matrix: THREE.Matrix4; pose: Pose; mimik: Mimik; boden?: (x: number, z: number) => number; schnee?: number; ski?: boolean; schatten?: boolean; amKopf?: React.ReactNode; amKoerper?: React.ReactNode; inHand?: React.ReactNode}> = ({typ, l, t, p, matrix, pose, mimik, boden, schnee = 0, ski = true, schatten = true, amKopf, amKoerper, inHand}) => {
+export const Figur: React.FC<{typ: Typ; l: Licht; t: number; p: V3; matrix: THREE.Matrix4; pose: Pose; mimik: Mimik; boden?: (x: number, z: number) => number; schnee?: number; ski?: boolean; schatten?: boolean; amKopf?: React.ReactNode; amKoerper?: React.ReactNode; inHand?: React.ReactNode; inHandR?: React.ReactNode}> = ({typ, l, t, p, matrix, pose, mimik, boden, schnee = 0, ski = true, schatten = true, amKopf, amKoerper, inHand, inHandR}) => {
   const mat = useMemo(() => figurMat(l, [L[typ].jacke, L[typ].jacke2]), [l, typ]), am = useMemo(() => augeMat(l, L[typ].iris), [l, typ]);
   const fest = useMemo(() => ({ski: konst(G_SKI, L[typ].ski, 2), stab: konst(G_STAB, [0.5, 0.5, 0.53], 2), teller: konst(G_TELLER, [0.03, 0.03, 0.03], 2), griff: konst(G_GRIFF, [0.02, 0.02, 0.02], 0), bind: konst(G_BIND, [0.05, 0.05, 0.06], 2), lid: konst(G_LID, mul(L[typ].haut, 0.93), 1), wimper: konst(new THREE.TorusGeometry(0.0386, 0.0021, 8, 40, Math.PI), [0.03, 0.02, 0.02], 0)}), [typ]);
   const b = baue(typ, pose, mimik, t), N = b.N, n = N.pos.length / 3, W = matrix.clone().setPosition(...p), Wi = W.clone().invert(), so = new THREE.Vector3(...l.sonne).normalize().transformDirection(Wi);
@@ -235,7 +238,7 @@ export const Figur: React.FC<{typ: Typ; l: Licht; t: number; p: V3; matrix: THRE
         <group rotation={[-offen, 0, -s * ((mimik.angst ?? 0) * 0.16 - (mimik.wut ?? 0) * 0.3)]}><mesh geometry={fest.lid} material={mat} frustumCulled={false} /><mesh geometry={fest.wimper} material={mat} rotation={[Math.PI / 2, 0, 0]} frustumCulled={false} /></group>
         <group rotation={[mix(0.72 - (mimik.froh ?? 0) * 0.24 + (mimik.angst ?? 0) * 0.1, 0.3, lid), 0, 0]}><mesh geometry={fest.lid} material={mat} rotation={[Math.PI, 0, 0]} frustumCulled={false} /></group>
       </group>)}{amKopf}</group>
-      {amKoerper}{inHand && <group position={add(b.hand[1], mul(b.unter[1], 0.09))}>{inHand}</group>}
+      {amKoerper}{inHand && <group position={add(b.hand[1], mul(b.unter[1], 0.09))}>{inHand}</group>}{inHandR && <group position={add(b.hand[0], mul(b.unter[0], 0.13))}>{inHandR}</group>}
       {ski && !pose.kugel && [-1, 1].map((s) => { const f = fuss(s, pose); return <group key={s} position={[f.pos[0], pose.sitzt ? f.pos[1] - 0.05 + (s > 0 ? 0.03 : 0) : 0.012, f.pos[2]]} rotation={[pose.sitzt ? -0.35 : 0, f.yaw, 0]}><mesh geometry={fest.ski} material={mat} frustumCulled={false} /><mesh geometry={fest.bind} material={mat} position={[0, 0.03, 0.17]} frustumCulled={false} /><mesh geometry={fest.bind} material={mat} position={[0, 0.03, -0.15]} frustumCulled={false} /></group>; })}
       {(pose.stock ?? 1) > 0 && !pose.kugel && [0, 1].map((i) => { const h = add(b.hand[i], mul(b.unter[i], 0.08)); hd.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(...nrm([(i ? 1 : -1) * 0.22 + b.unter[i][0] * 0.25, -0.86, -0.3 - pose.hocke * 0.55]))); return <group key={i} position={h} quaternion={hd.clone()}><mesh geometry={fest.griff} material={mat} frustumCulled={false} /><mesh geometry={fest.stab} material={mat} frustumCulled={false} /><mesh geometry={fest.teller} material={mat} frustumCulled={false} /></group>; })}
     </group>
