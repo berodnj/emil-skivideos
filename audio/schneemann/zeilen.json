@@ -1,0 +1,372 @@
+[
+ {
+  "id": "start",
+  "vor": 0.05,
+  "nach": 0.45,
+  "zeilen": [
+   {
+    "id": "n1",
+    "take": "n1_2",
+    "von": 0,
+    "bis": 3.92,
+    "text": "Dieser Schneemann bewegt sich. Aber nur, wenn keiner hinsieht.",
+    "zeiten": [
+     0.0,
+     0.56,
+     1.12,
+     1.68,
+     2.24,
+     2.44,
+     2.66,
+     2.88,
+     3.24
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "frage",
+  "vor": 0.2,
+  "nach": 0.75,
+  "zeilen": [
+   {
+    "id": "v1",
+    "take": "v1_1",
+    "von": 0,
+    "bis": 2.24,
+    "text": "Emil? Stand der nicht eben noch da hinten?",
+    "zeiten": [
+     0.0,
+     0.58,
+     0.84,
+     1.04,
+     1.2,
+     1.48,
+     1.66,
+     1.82
+    ],
+    "nach": 0.3
+   },
+   {
+    "id": "e1",
+    "take": "e1_1",
+    "von": 0,
+    "bis": 2.8,
+    "text": "Ach was! Schneemänner können doch nicht laufen!",
+    "zeiten": [
+     0.0,
+     0.22,
+     0.98,
+     1.56,
+     1.78,
+     2.06,
+     2.24
+    ],
+    "nach": 1.1
+   },
+   {
+    "id": "v2",
+    "take": "v2_1",
+    "von": 0,
+    "bis": 1.52,
+    "text": "Jetzt ist er schon wieder näher!",
+    "zeiten": [
+     0.0,
+     0.24,
+     0.48,
+     0.6,
+     0.76,
+     0.98
+    ],
+    "nach": 0.25
+   },
+   {
+    "id": "e2",
+    "take": "e2_1",
+    "von": 0,
+    "bis": 1.52,
+    "text": "Das bildest du dir nur ein!",
+    "zeiten": [
+     0,
+     0.26,
+     0.58,
+     0.74,
+     1.04,
+     1.18
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "test",
+  "vor": 0.3,
+  "nach": 2.75,
+  "zeilen": [
+   {
+    "id": "v3",
+    "take": "v3_2",
+    "von": 0,
+    "bis": 2.96,
+    "text": "Pass auf! Wir drehen uns um und zählen bis drei.",
+    "zeiten": [
+     0.0,
+     0.14,
+     0.82,
+     0.92,
+     1.28,
+     1.48,
+     1.64,
+     1.84,
+     2.22,
+     2.34
+    ],
+    "nach": 0.45
+   },
+   {
+    "id": "v4a",
+    "take": "v4_2",
+    "von": 0,
+    "bis": 0.79,
+    "text": "Eins!",
+    "zeiten": [
+     0.0
+    ],
+    "nach": 0.55
+   },
+   {
+    "id": "v4b",
+    "take": "v4_2",
+    "von": 0.8099999999999999,
+    "bis": 1.3699999999999999,
+    "text": "Zwei!",
+    "zeiten": [
+     0.86
+    ],
+    "nach": 0.55
+   },
+   {
+    "id": "v4c",
+    "take": "v4_2",
+    "von": 1.39,
+    "bis": 1.92,
+    "text": "Drei!",
+    "zeiten": [
+     1.44
+    ],
+    "nach": 1.35
+   },
+   {
+    "id": "e3",
+    "take": "e3_1",
+    "von": 0,
+    "bis": 2.32,
+    "text": "Vroni? Steht er jetzt hinter uns?",
+    "zeiten": [
+     0.0,
+     0.9,
+     1.12,
+     1.32,
+     1.52,
+     1.78
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "jagd",
+  "vor": 0.35,
+  "nach": 0.55,
+  "zeilen": [
+   {
+    "id": "e4",
+    "take": "e4_1",
+    "von": 0,
+    "bis": 2.32,
+    "text": "Hilfe! Warum verfolgt er nur mich?",
+    "zeiten": [
+     0.0,
+     0.84,
+     1.16,
+     1.76,
+     1.82,
+     1.98
+    ],
+    "nach": 1.25
+   },
+   {
+    "id": "v5",
+    "take": "v5_2",
+    "von": 0,
+    "bis": 2.24,
+    "text": "Emil! Was hast du da in der Hand?",
+    "zeiten": [
+     0.0,
+     0.96,
+     1.08,
+     1.26,
+     1.42,
+     1.56,
+     1.66,
+     1.74
+    ],
+    "nach": 0.75
+   },
+   {
+    "id": "e5",
+    "take": "e5_1",
+    "von": 0,
+    "bis": 2.72,
+    "text": "Nur eine Karotte! Die habe ich gefunden!",
+    "zeiten": [
+     0.0,
+     0.36,
+     0.62,
+     1.48,
+     1.62,
+     1.86,
+     2.06
+    ],
+    "nach": 0.25
+   },
+   {
+    "id": "v6",
+    "take": "v6_2",
+    "von": 0,
+    "bis": 1.84,
+    "text": "Und wo hast du die gefunden?",
+    "zeiten": [
+     0.0,
+     0.54,
+     0.7,
+     0.86,
+     1.0,
+     1.1
+    ],
+    "nach": 1.95
+   },
+   {
+    "id": "e6",
+    "take": "e6_1",
+    "von": 0,
+    "bis": 1.04,
+    "text": "In seinem Gesicht.",
+    "zeiten": [
+     0.0,
+     0.2,
+     0.44
+    ],
+    "nach": 1.0
+   },
+   {
+    "id": "v7",
+    "take": "v7_2",
+    "von": 0,
+    "bis": 2.0,
+    "text": "Emil! Das ist seine Nase!",
+    "zeiten": [
+     0.0,
+     0.8,
+     0.92,
+     1.06,
+     1.32
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "nase",
+  "vor": 0.25,
+  "nach": 2.05,
+  "zeilen": [
+   {
+    "id": "e7",
+    "take": "e7_1",
+    "von": 0,
+    "bis": 2.08,
+    "text": "Hier! Du kannst sie wiederhaben!",
+    "zeiten": [
+     0.0,
+     0.84,
+     0.94,
+     1.18,
+     1.46
+    ],
+    "nach": 1.45
+   },
+   {
+    "id": "n2",
+    "take": "n2_2",
+    "von": 0,
+    "bis": 2.4,
+    "text": "Leider war sie schon halb aufgegessen.",
+    "zeiten": [
+     0.4,
+     0.8,
+     0.96,
+     1.12,
+     1.32,
+     1.66
+    ],
+    "nach": 0
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "vor": 1.25,
+  "nach": 1.5,
+  "zeilen": [
+   {
+    "id": "e8",
+    "take": "e8_1",
+    "von": 0,
+    "bis": 1.76,
+    "text": "Das ist überhaupt nicht lustig!",
+    "zeiten": [
+     0.0,
+     0.24,
+     0.4,
+     0.72,
+     0.96
+    ],
+    "nach": 0.3
+   },
+   {
+    "id": "v8",
+    "take": "v8_1",
+    "von": 0,
+    "bis": 1.76,
+    "text": "Doch! Ein kleines bisschen!",
+    "zeiten": [
+     0.0,
+     0.2,
+     0.58,
+     1.04
+    ],
+    "nach": 2.2
+   },
+   {
+    "id": "v9",
+    "take": "v9_1",
+    "von": 0,
+    "bis": 2.48,
+    "text": "Emil? Standest du nicht eben noch da hinten?",
+    "zeiten": [
+     0.0,
+     0.68,
+     1.14,
+     1.24,
+     1.38,
+     1.64,
+     1.84,
+     2.0
+    ],
+    "nach": 0
+   }
+  ]
+ }
+]

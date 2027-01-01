@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "testStartScene": "schneemann",
+  "testSeconds": 3,
+  "scenes": [
+    {
+      "id": "schneemann",
+      "seconds": 63.8,
+      "captions": []
+    }
+  ]
+}

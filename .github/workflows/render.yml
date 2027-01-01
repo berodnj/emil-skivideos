@@ -4,8 +4,8 @@ on:
     inputs:
       folge:
         type: choice
-        options: [schlacht, rennen, lift]
-        default: schlacht
+        options: [schneemann, schlacht, rennen, lift]
+        default: schneemann
 permissions:
   contents: read
 env:
